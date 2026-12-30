@@ -82,13 +82,13 @@
 
   .header__decoration-dark {
     position: absolute;
+    top: 10px;
+    right: 10px;
     font-weight: 400;
     line-height: 25px;
     text-transform: uppercase;
     color: var(--accent-color);
     justify-self: end;
-    top: 10px;
-    right: 10px;
   }
 
   .header__decoration-dark::after {
