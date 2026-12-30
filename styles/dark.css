@@ -9,4 +9,14 @@
     Так стили написанные ниже будут иметь больший вес,
     чем стили в медиазапросе предпочтений пользователя
   */
+  --backgroung-image-page: url("../images/cover-image-dark.png"); 
+
+   --page-color: #000028;
+  --heading-color: #000028;
+  --menu-color: #FF0070;
+  --accent-color: #FF0070;
+  --title-color: #DB00FF;
+  --hover-color: #FF007066;
+  --text-color: #F1B2CE;
+  --outline-color: #FF0070; 
 }

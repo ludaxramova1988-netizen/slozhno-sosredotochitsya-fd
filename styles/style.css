@@ -1,5 +1,331 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--backgroung-image-page);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--page-color, #000028);
+  color: var(--text-color, #F1B2CE);
+  font-family: var(--main-font);
+  font-size: var(--main-font-size);
 }
+
+.header {
+  position: relative;
+  height: 100vh;
+  min-block-size: 668px;
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  padding: var(--main-gap);
+  }
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  gap: var(--main-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.header__theme-menu-button {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  text-transform: lowercase;
+  color: var(--menu-color);
+  background-color: transparent;
+  border: none;
+  width: 70px;
+  min-height: 23px;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border: 1px solid var(--hover-color);
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom: 1px solid var(--hover-color);
+}
+
+.header__theme-menu-button_active {
+  border: 1px solid var(--outline-color);
+  pointer-events: none;
+}
+
+  .header__title {
+    align-self: center;
+    font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+    line-height: 83%;
+    color: var(--title-color);
+    text-shadow: 4px 4px 0 var(--accent-color);
+    font-weight: var(--font-weight-title);
+  }
+
+  .header__description {
+    align-self: center;
+    justify-self: end;
+    line-height: 23.4px;
+    font-weight: var(--font-weight-title);
+  }
+
+  .text__decor {
+    color: var(--heading-color);
+    background-color: var(--accent-color);
+  }
+
+  .header__decoration-dark {
+    position: absolute;
+    font-weight: 400;
+    line-height: 25px;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    justify-self: end;
+    top: 10px;
+    right: 10px;
+  }
+
+  .header__decoration-dark::after {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    margin-right: 9px;
+    margin-left: 9px;
+    margin-bottom: 2px;
+    box-shadow: 0px 0px 4px 2px var(--accent-color);
+  }
+
+  .decorated-zone::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-style: solid;
+    border-width: 1px 1px 0 0;
+    border-color: var(--menu-color);
+    top: 10px;
+    right: 10px;
+  }
+
+   .decorated-zone::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-style: solid;
+    border-width: 0 0 1px 1px;
+    border-color: var(--menu-color);
+    bottom: 10px;
+    left: 10px;
+  }
+
+  @media(width >= 768px) {
+    .header {
+      padding: var(--text-gap);
+    }
+    
+    .header__decoration-dark {
+      top: 20px;
+      right: 20px;
+    }
+
+    .decorated-zone::after {
+      bottom: 20px;
+      left: 20px;
+    }
+
+    .decorated-zone::before {
+      top: 20px;
+      right: 20px;
+    }
+
+    .header__title {
+      margin-left: -20px;
+      font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    }
+
+    .header__description {
+      width: 50%;
+    }
+  }
+
+   @media(width >= 1024px) {
+    .header__theme-menu {
+      justify-self: center;
+      align-self: start;
+    }
+
+    .header__theme-menu-list {
+    grid-auto-flow: column;
+    }
+
+  }
+
+  /*Основной контент*/
+
+  .main-content {
+    display: grid;
+    gap: 50px;
+    background-color: var(--page-color);
+    padding: 40px 10px;
+  }
+
+  .section__content, .content__card {
+    display: grid;
+    align-content: start;
+    gap: var(--text-gap);
+  }
+  
+  .content__block {
+    display: grid;
+    align-content: start; 
+    gap: var(--main-gap); 
+  }
+  
+  .heading__card {
+    font-size: var(--main-font-size);
+    font-weight: var(--font-weight-title);
+    line-height: 23.4px;
+    color: var(--menu-color);
+  }
+
+  .content__title {
+    font-size: var(--main-font-size);
+    font-weight: var(--font-weight-title);
+    line-height: 23.4px;
+  }
+
+  .content__paragraph {
+    font-weight: 400;
+    line-height: 23.4px;
+  }
+
+  .text__decor__another {
+   font-weight: 400;
+  }
+
+  .content__link {
+    text-shadow: 2px 2px 0 var(--accent-color);
+    text-decoration: none;
+  }
+
+  .content__link:hover { 
+    border-bottom: 1px solid var(--text-color);
+  }
+
+  .content__link:focus-visible {
+  outline: 1px solid var(--text-color);
+}
+
+@media(width >= 768px) {
+  .main-content {
+    gap: 60px;
+    padding: 60px 20px;
+}
+
+.section__columns {
+  grid-template-columns: 1fr 2fr;
+}
+
+.section__content > .heading__card {
+   width: calc((100% - 20px) / 3);
+}
+}
+
+ @media(width >= 1024px) {
+
+ }
+  /*Галерея*/
+
+  .gallery,  .content__gallery {
+    display: grid;
+    gap: var(--main-gap);
+  }
+
+  .content__image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @media(width >= 768px) {
+    .gallery,  .content__gallery {
+      gap: var(--text-gap);
+  }
+
+    .content__gallery {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas:
+      "sunset sunset ice-cream"
+      "tape books ice-cream"
+      "tape street street"
+    }
+
+    .content__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .image__sunset {
+      grid-area: sunset;
+    }
+
+    .image__ice-cream {
+      grid-area: ice-cream;
+    }
+
+    .image__tape {
+      grid-area: tape;
+    }
+
+    .image__books {
+      grid-area: books;
+    }
+
+    .image__street {
+      grid-area: street;
+    }
+ }
+
+ @media(width >= 1024px) {
+    .card__columns {
+       grid-template-columns: repeat(3, 1fr);
+    }
+ }
+
+  .footer  {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100vh;
+    min-block-size: 668px;
+    padding: var(--main-gap);
+    background-color: var(--page-color);
+  }
+
+  .footer__title {
+    font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+    font-weight: var(--font-weight-title);
+    line-height: 83%;
+    color: var(--title-color);
+    text-shadow: 4px 4px 0 var(--accent-color);
+  }
+ @media(width >= 768px) {
+  
+    .footer__title {
+      font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    }
+  }
+  
