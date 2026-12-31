@@ -50,6 +50,10 @@
   border: 1px solid var(--hover-color);
 }
 
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
 .header__theme-menu-button:focus-visible {
   border-bottom: 1px solid var(--hover-color);
 }
@@ -237,13 +241,16 @@
 }
 
 .section__content > .heading__card {
-   width: calc((100% - 20px) / 3);
-}
+  width: 100%;
+  box-sizing: border-box;
 }
 
- @media(width >= 1024px) {
+.section__rows >  .heading__card {
+  width: calc((100% - 40px) / 3);
+}
 
- }
+}
+
   /*Галерея*/
 
   .gallery,  .content__gallery {
@@ -320,7 +327,7 @@
     font-weight: var(--font-weight-title);
     line-height: 83%;
     color: var(--title-color);
-    text-shadow: 4px 4px 0 var(--accent-color);
+    text-shadow: 2px 2px 0 var(--accent-color);
   }
  @media(width >= 768px) {
   
